@@ -95,7 +95,7 @@
   function formatText(t){
   return t.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 }
-  const API_KEY = "AQ.Ab8RN6LAh-s-FK5Zm4mqf_f_Ox_0R4O2rSQS1I95n7NK2LbsXg";
+  const API_KEY = "AQ.Ab8RN6Ka_J8fQSuk_8NVDUNJ8s3EQEapAXf206Y_QDRhAK0nWw";
   let userName = localStorage.getItem("aivora_name") || "User";
   let history = JSON.parse(localStorage.getItem("aivora_history") || "[]");
   let saved = JSON.parse(localStorage.getItem("aivora_saved") || "[]");
@@ -160,8 +160,7 @@
       let parts = [];
       if(imgToSend) parts.push({ inline_data: { mime_type: mimeToSend, data: imgToSend } });
       parts.push({ text: text || "Meke mokak thiyenne? Sinhalen wisthara karala kiyapan" });
-      const res = await fetch(https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}
-`, { method: "POST", headers: { "Content-Type":"application/json" }, body: JSON.stringify({ contents: [{ parts }] }) });
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${API_KEY}`, { method: "POST", headers: { "Content-Type":"application/json" }, body: JSON.stringify({ contents: [{ parts }] }) });
       const data = await res.json();
       if(data.error){ loading.textContent = "Error: " + data.error.message; return; }
       loading.innerHTML = formatText(data.candidates?.[0]?.content?.parts?.[0]?.text || "Reply awe na!");
